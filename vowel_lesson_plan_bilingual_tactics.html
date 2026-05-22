@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vowel Review Session · 90 min · Age 4–6</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFDF8; --card: #FFFFFF; --text: #2D2A26; --muted: #8A8480;
+    --border: #F0EDE8; --shadow: 0 4px 24px rgba(0,0,0,0.07);
+    --shadow-hover: 0 8px 32px rgba(0,0,0,0.13);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+  /* LANG SWITCHER */
+  .lang-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,253,248,0.92); backdrop-filter: blur(10px);
+    border-bottom: 1.5px solid var(--border);
+    display: flex; justify-content: flex-end; align-items: center;
+    padding: 10px 20px; gap: 8px;
+  }
+  .lang-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+  .lang-btn {
+    padding: 6px 16px; border-radius: 99px; font-size: 13px; font-weight: 800;
+    border: 1.5px solid var(--border); cursor: pointer; transition: all 0.2s;
+    background: var(--card); color: var(--muted);
+  }
+  .lang-btn.active { background: #667eea; color: #fff; border-color: #667eea; }
+
+  /* i18n */
+  [data-en], [data-zh] { display: none; }
+  body.lang-en [data-en] { display: revert; }
+  body.lang-zh [data-zh] { display: revert; }
+  body.lang-en .en-inline { display: inline; }
+  body.lang-zh .en-inline { display: none; }
+  body.lang-zh .zh-inline { display: inline; }
+  body.lang-en .zh-inline { display: none; }
+  .zh-inline { display: none; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    padding: 56px 24px 80px; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-emoji { font-size: 56px; display: block; margin-bottom: 16px; animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .hero h1 { font-family:'Baloo 2',cursive; font-size:clamp(26px,6vw,46px); font-weight:800; color:#fff; margin-bottom:12px; }
+  .hero p { font-size:15px; color:rgba(255,255,255,0.88); max-width:480px; margin:0 auto 28px; line-height:1.65; }
+  .hero-tags { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .tag { background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.35); color:#fff; font-size:13px; font-weight:700; padding:6px 16px; border-radius:99px; backdrop-filter:blur(4px); }
+
+  .wave { display:block; margin-top:-2px; width:100%; }
+
+  /* OVERVIEW */
+  .overview { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; padding:32px 24px 0; }
+  .overview-pill { display:flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid var(--border); border-radius:16px; padding:12px 20px; font-size:14px; font-weight:700; box-shadow:var(--shadow); }
+  .overview-pill .icon { font-size:20px; }
+
+  /* SECTION LABEL */
+  .section-label { text-align:center; padding:40px 24px 8px; }
+  .section-label h2 { font-family:'Baloo 2',cursive; font-size:26px; font-weight:800; color:var(--text); margin-bottom:4px; }
+  .section-label p { font-size:14px; color:var(--muted); }
+
+  /* TIMELINE */
+  .timeline { max-width:720px; margin:0 auto; padding:24px 20px 48px; position:relative; }
+  .timeline::before { content:''; position:absolute; left:44px; top:24px; bottom:48px; width:3px; background:linear-gradient(180deg,#667eea,#f093fb); border-radius:99px; opacity:0.25; }
+
+  .tblock { display:flex; gap:16px; margin-bottom:20px; opacity:0; transform:translateY(20px); transition:opacity 0.5s ease,transform 0.5s ease; }
+  .tblock.visible { opacity:1; transform:translateY(0); }
+
+  .time-col { display:flex; flex-direction:column; align-items:center; min-width:52px; padding-top:16px; }
+  .time-bubble { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#fff; flex-shrink:0; box-shadow:0 4px 12px rgba(0,0,0,0.15); position:relative; z-index:1; text-align:center; line-height:1.2; }
+  .time-connector { width:3px; flex:1; margin-top:6px; border-radius:99px; opacity:0.3; min-height:20px; }
+
+  .card { flex:1; background:var(--card); border-radius:20px; padding:20px; box-shadow:var(--shadow); border:1.5px solid var(--border); cursor:pointer; transition:transform 0.2s ease,box-shadow 0.2s ease; position:relative; overflow:hidden; }
+  .card:hover { transform:translateY(-3px); box-shadow:var(--shadow-hover); }
+  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; border-radius:20px 20px 0 0; }
+
+  .card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px; }
+  .card-left { flex:1; }
+  .card-emoji { font-size:32px; flex-shrink:0; }
+
+  .phase-badge { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800; padding:4px 12px; border-radius:99px; margin-bottom:6px; letter-spacing:0.03em; text-transform:uppercase; }
+  .dur-badge { display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:99px; background:var(--border); color:var(--muted); margin-left:8px; vertical-align:middle; }
+  .card h3 { font-family:'Baloo 2',cursive; font-size:19px; font-weight:800; color:var(--text); margin-bottom:2px; line-height:1.2; }
+  .card .topic { font-size:12px; color:var(--muted); font-weight:600; margin-bottom:10px; }
+  .card .desc { font-size:13.5px; color:#4A4540; line-height:1.65; }
+
+  .card-detail { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+  .card-detail.open { max-height:1000px; }
+
+  .divider { height:1px; background:var(--border); margin:14px 0; }
+
+  .word-section { margin-bottom:12px; }
+  .word-section-label { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:8px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { font-size:13px; font-weight:700; padding:4px 12px; border-radius:99px; }
+
+  .tips-list { display:flex; flex-direction:column; gap:7px; }
+  .tip-item { display:flex; gap:8px; align-items:flex-start; font-size:13px; color:#5A5550; line-height:1.5; }
+  .tip-item::before { content:'💡'; font-size:13px; flex-shrink:0; margin-top:1px; }
+
+  .toggle-btn { display:flex; align-items:center; gap:6px; margin-top:12px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; user-select:none; }
+  .toggle-arrow { display:inline-block; transition:transform 0.3s ease; font-size:10px; }
+  .toggle-arrow.open { transform:rotate(180deg); }
+
+  /* VOWEL LEGEND */
+  .vowel-legend { max-width:720px; margin:0 auto; padding:0 20px 48px; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+  .legend-card { border-radius:16px; padding:16px; border:1.5px solid transparent; display:flex; align-items:center; gap:12px; }
+  .legend-dot { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900; flex-shrink:0; color:#fff; }
+  .legend-title { font-size:13px; font-weight:800; color:var(--text); }
+  .legend-pats { font-size:11px; color:var(--muted); margin-top:2px; }
+
+  /* MATERIALS */
+  .materials { max-width:720px; margin:0 auto; padding:0 20px 60px; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .mat-card { background:var(--card); border-radius:16px; padding:18px; box-shadow:var(--shadow); border:1.5px solid var(--border); display:flex; gap:12px; align-items:flex-start; }
+  .mat-icon { font-size:28px; flex-shrink:0; }
+  .mat-title { font-size:14px; font-weight:800; color:var(--text); margin-bottom:3px; }
+  .mat-desc { font-size:12px; color:var(--muted); line-height:1.5; }
+
+  footer { text-align:center; padding:32px 24px; font-size:13px; color:var(--muted); border-top:1.5px solid var(--border); }
+  footer strong { color:var(--text); }
+
+  /* PHASE COLORS */
+  .phase-warmup   .card::before { background:linear-gradient(90deg,#667eea,#9775fa); }
+  .phase-short    .card::before { background:linear-gradient(90deg,#f06595,#ff8fab); }
+  .phase-bridge   .card::before { background:linear-gradient(90deg,#4dabf7,#74c0fc); }
+  .phase-long     .card::before { background:linear-gradient(90deg,#51cf66,#94d82d); }
+  .phase-mixed    .card::before { background:linear-gradient(90deg,#ffa94d,#ffd43b); }
+  .phase-winddown .card::before { background:linear-gradient(90deg,#f06595,#cc5de8); }
+
+  .phase-warmup   .time-bubble { background:linear-gradient(135deg,#667eea,#9775fa); }
+  .phase-short    .time-bubble { background:linear-gradient(135deg,#f06595,#ff8fab); }
+  .phase-bridge   .time-bubble { background:linear-gradient(135deg,#4dabf7,#74c0fc); }
+  .phase-long     .time-bubble { background:linear-gradient(135deg,#51cf66,#94d82d); }
+  .phase-mixed    .time-bubble { background:linear-gradient(135deg,#ffa94d,#ffd43b); }
+  .phase-winddown .time-bubble { background:linear-gradient(135deg,#f06595,#cc5de8); }
+
+  .phase-warmup   .time-connector { background:linear-gradient(180deg,#9775fa,#f06595); }
+  .phase-short    .time-connector { background:linear-gradient(180deg,#f06595,#4dabf7); }
+  .phase-bridge   .time-connector { background:linear-gradient(180deg,#4dabf7,#51cf66); }
+  .phase-long     .time-connector { background:linear-gradient(180deg,#51cf66,#ffa94d); }
+  .phase-mixed    .time-connector { background:linear-gradient(180deg,#ffa94d,#cc5de8); }
+  .phase-winddown .time-connector { background:#cc5de8; }
+
+  .phase-warmup   .phase-badge { background:#EEF0FF; color:#4C5FD5; }
+  .phase-short    .phase-badge { background:#FFF0F6; color:#C2255C; }
+  .phase-bridge   .phase-badge { background:#E7F5FF; color:#1971C2; }
+  .phase-long     .phase-badge { background:#EBFBEE; color:#2F9E44; }
+  .phase-mixed    .phase-badge { background:#FFF4E6; color:#E67700; }
+  .phase-winddown .phase-badge { background:#F8F0FC; color:#9C36B5; }
+
+  @media(max-width:480px){
+    .timeline::before{left:38px}
+    .time-bubble{width:44px;height:44px;font-size:10px}
+    .time-col{min-width:44px}
+  }
+</style>
+</head>
+<body class="lang-en">
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <span class="lang-label">
+    <span class="en-inline">Language</span>
+    <span class="zh-inline">語言</span>
+  </span>
+  <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-emoji">🌈</span>
+  <h1>
+    <span data-en>Vowel Review Session</span>
+    <span data-zh>母音複習課</span>
+  </h1>
+
+  <div class="hero-tags">
+    <span class="tag">⏱ 90 <span data-en>min</span><span data-zh>分鐘</span></span>
+    <span class="tag">👧 <span data-en>Age</span><span data-zh>年齡</span> 4–6</span>
+    <span class="tag">🎯 <span data-en>1-on-1</span><span data-zh>一對一</span></span>
+    <span class="tag">🎮 3 <span data-en>Games</span><span data-zh>個遊戲</span></span>
+    <span class="tag">🔤 <span data-en>Short + Long Vowels</span><span data-zh>短母音＋長母音</span></span>
+  </div>
+</div>
+
+<svg class="wave" viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 48C240 16 480 0 720 0C960 0 1200 16 1440 48V48H0V48Z" fill="#FFFDF8"/>
+</svg>
+
+<!-- OVERVIEW -->
+<div class="overview">
+  <div class="overview-pill"><span class="icon">🎵</span><span data-en>Freeze Dance</span><span data-zh>定格舞蹈</span></div>
+  <div class="overview-pill"><span class="icon">🟦</span><span data-en>Sound Hopscotch</span><span data-zh>音韻跳格遊戲</span></div>
+  <div class="overview-pill"><span class="icon">🃏</span><span data-en>Steal the Card</span><span data-zh>搶答翻牌</span></div>
+  <div class="overview-pill"><span class="icon">⭐</span><span data-en>Star Reward System</span><span data-zh>集星獎勵制度</span></div>
+</div>
+
+<!-- TIMELINE LABEL -->
+<div class="section-label">
+  <h2>
+    <span data-en>📋 Session Plan</span>
+    <span data-zh>📋 課程計畫</span>
+  </h2>
+  <p>
+    <span data-en>Tap each block to see words, tips & details</span>
+    <span data-zh>點擊每個區塊，查看單字、提示與詳細說明</span>
+  </p>
+</div>
+
+<div class="timeline">
+
+  <!-- BLOCK 1: WARM UP -->
+  <div class="tblock phase-warmup" onclick="toggleCard(this)">
+    <div class="time-col">
+      <div class="time-bubble">0:00</div>
+      <div class="time-connector"></div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-left">
+          <div>
+            <span class="phase-badge">🌅 <span data-en>Warm-up</span><span data-zh>暖身</span></span>
+            <span class="dur-badge">10 <span data-en>min</span><span data-zh>分鐘</span></span>
+          </div>
+          <h3><span data-en>Vowel Freeze Dance</span><span data-zh>母音定格舞蹈</span></h3>
+          <div class="topic"><span data-en>Short vs. Long vowel body response</span><span data-zh>短母音與長母音的肢體辨識</span></div>
+        </div>
+        <span class="card-emoji">🕺</span>
+      </div>
+      <p class="desc">
+        <span data-en>Music plays while the child moves around. When it stops, hold up a word card. The child identifies the vowel type with a body response — arms stretched wide for a long vowel, crouched down for a short vowel. Begin with two slow rounds to establish the actions, then increase the pace.</span>
+        <span data-zh>音樂播放時孩子自由律動，暫停後舉起單字卡。孩子以肢體動作辨識母音類型：長母音雙臂向外張開，短母音蹲低縮身。前兩輪節奏放慢，讓孩子熟悉動作後再逐漸加快。</span>
+      </p>
+      <div class="toggle-btn">
+        <span data-en>See words & tips</span><span data-zh>查看單字與教學提示</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-detail">
+        <div class="divider"></div>
+        <div class="word-section">
+          <div class="word-section-label"><span data-en>Short vowel cards</span><span data-zh>短母音卡片</span></div>
+          <div class="chips">
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">cat</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">bed</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">sit</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">dog</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">cup</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">hat</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">leg</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">fin</span>
+          </div>
+        </div>
+        <div class="word-section">
+          <div class="word-section-label"><span data-en>Long vowel cards</span><span data-zh>長母音卡片</span></div>
+          <div class="chips">
+            <span class="chip" style="background:#EEF0FF;color:#4C5FD5">cake</span>
+            <span class="chip" style="background:#EEF0FF;color:#4C5FD5">tree</span>
+            <span class="chip" style="background:#EEF0FF;color:#4C5FD5">bike</span>
+            <span class="chip" style="background:#EEF0FF;color:#4C5FD5">boat</span>
+            <span class="chip" style="background:#EEF0FF;color:#4C5FD5">moon</span>
+            <span class="chip" style="background:#EEF0FF;color:#4C5FD5">rain</span>
+            <span class="chip" style="background:#EEF0FF;color:#4C5FD5">light</span>
+            <span class="chip" style="background:#EEF0FF;color:#4C5FD5">snow</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="tips-list">
+          <div class="tip-item"><span data-en>Short and long vowel cards should be mixed randomly throughout. Predictable patterns reduce the level of active listening required.</span><span data-zh>短母音與長母音卡片應隨機混合出示，避免規律排列，以維持孩子的主動專注。</span></div>
+          <div class="tip-item"><span data-en>Before starting, demonstrate the actions yourself — including one deliberate mistake. This gives the child a clear model and establishes that corrections are welcome.</span><span data-zh>開始前先親自示範動作，包括故意做一次錯誤示範，讓孩子建立清楚的參考模型，並了解指出錯誤是被鼓勵的。</span></div>
+          <div class="tip-item"><span data-en>Exaggerated pronunciation can help reinforce the contrast — a noticeably stretched vowel sound for long, a clipped one for short.</span><span data-zh>誇張的發音有助於強化對比效果——長母音可以拉長聲音，短母音則發得短促清脆。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCK 2: SHORT VOWELS -->
+  <div class="tblock phase-short" onclick="toggleCard(this)">
+    <div class="time-col">
+      <div class="time-bubble">0:10</div>
+      <div class="time-connector"></div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-left">
+          <div>
+            <span class="phase-badge">🩷 <span data-en>Short Vowels</span><span data-zh>短母音</span></span>
+            <span class="dur-badge">15 <span data-en>min</span><span data-zh>分鐘</span></span>
+          </div>
+          <h3><span data-en>Sound Hopscotch — Short Vowels</span><span data-zh>音韻跳格遊戲——短母音</span></h3>
+          <div class="topic"><span data-en>Short a / e / i / o / u — table tap version</span><span data-zh>短母音 a / e / i / o / u——桌上指認版</span></div>
+        </div>
+        <span class="card-emoji">👆</span>
+      </div>
+      <p class="desc">
+        <span data-en>Place 5 vowel squares on the table, one for each short vowel. The teacher says a word and the child taps the matching square, then says the vowel sound aloud. This activity runs in three rounds: the first at a relaxed pace to build familiarity, the second faster, and the third with roles reversed — the child selects words and the teacher responds.</span>
+        <span data-zh>桌上擺放5張短母音方格卡，每個短母音各一張。老師唸出單字，孩子指認正確方格並說出母音發音。活動分三輪進行：第一輪節奏放慢以建立熟悉感，第二輪加快速度，第三輪角色互換，由孩子出題、老師回答。</span>
+      </p>
+      <div class="toggle-btn">
+        <span data-en>See words & tips</span><span data-zh>查看單字與教學提示</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-detail">
+        <div class="divider"></div>
+        <div class="word-section">
+          <div class="word-section-label"><span data-en>Table squares layout</span><span data-zh>桌面方格配置</span></div>
+          <div class="chips">
+            <span class="chip" style="background:#FFF0EA;color:#993C1D">a — cat · map · hat</span>
+            <span class="chip" style="background:#E7F5FF;color:#1971C2">e — bed · red · hen</span>
+            <span class="chip" style="background:#F3EEFF;color:#6741D9">i — sit · dip · big</span>
+            <span class="chip" style="background:#EBFBEE;color:#2F9E44">o — dog · hot · box</span>
+            <span class="chip" style="background:#FFF4E6;color:#E67700">u — cup · run · mud</span>
+          </div>
+        </div>
+        <div class="word-section">
+          <div class="word-section-label"><span data-en>Words to call out</span><span data-zh>老師唸出的單字</span></div>
+          <div class="chips">
+            <span class="chip" style="background:#FFF0EA;color:#993C1D">bag</span>
+            <span class="chip" style="background:#FFF0EA;color:#993C1D">jam</span>
+            <span class="chip" style="background:#E7F5FF;color:#1971C2">net</span>
+            <span class="chip" style="background:#E7F5FF;color:#1971C2">ten</span>
+            <span class="chip" style="background:#F3EEFF;color:#6741D9">win</span>
+            <span class="chip" style="background:#F3EEFF;color:#6741D9">him</span>
+            <span class="chip" style="background:#EBFBEE;color:#2F9E44">top</span>
+            <span class="chip" style="background:#EBFBEE;color:#2F9E44">log</span>
+            <span class="chip" style="background:#FFF4E6;color:#E67700">bun</span>
+            <span class="chip" style="background:#FFF4E6;color:#E67700">bug</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="tips-list">
+          <div class="tip-item"><span data-en>If the printed mat is not yet available, label five pieces of paper or sticky notes and place them on the table in the same layout.</span><span data-zh>若尚未備妥印好的方格墊，可在五張白紙或便利貼上寫上母音，依相同配置擺放於桌上即可。</span></div>
+          <div class="tip-item"><span data-en>Round 3 requires the child to retrieve words from memory, rather than simply recognise them — this tests a deeper level of recall.</span><span data-zh>第三輪要求孩子從記憶中主動提取單字，而非單純辨識，能測試更深層的記憶能力。</span></div>
+          <div class="tip-item"><span data-en>Begin with only three vowel squares if the child is less confident, and introduce the remaining two once the initial set is secure.</span><span data-zh>若孩子信心不足，可先只擺出三個母音方格，待熟悉後再加入其餘兩個。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCK 3: BRIDGE -->
+  <div class="tblock phase-bridge" onclick="toggleCard(this)">
+    <div class="time-col">
+      <div class="time-bubble">0:25</div>
+      <div class="time-connector"></div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-left">
+          <div>
+            <span class="phase-badge">🌊 <span data-en>Brain Break</span><span data-zh>轉換活動</span></span>
+            <span class="dur-badge">5 <span data-en>min</span><span data-zh>分鐘</span></span>
+          </div>
+          <h3><span data-en>Stretch & Say</span><span data-zh>伸展與說</span></h3>
+          <div class="topic"><span data-en>Short → Long vowel contrast bridge</span><span data-zh>短母音→長母音對比過渡</span></div>
+        </div>
+        <span class="card-emoji">🙆</span>
+      </div>
+      <p class="desc">
+        <span data-en>A short activity to transition from short vowels into long vowels. The teacher holds up a word card. If it contains a long vowel, the child stretches both arms wide; if short, the child crosses both arms in. Use minimal pairs where possible to highlight the contrast between the two vowel types.</span>
+        <span data-zh>用於銜接短母音與長母音單元的轉換活動。老師舉起單字卡，若為長母音，孩子雙臂向外伸展；若為短母音，則雙臂交叉縮回。盡量使用最小差異詞組，幫助孩子感受兩種母音的對比。</span>
+      </p>
+      <div class="toggle-btn">
+        <span data-en>See words & tips</span><span data-zh>查看單字與教學提示</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-detail">
+        <div class="divider"></div>
+        <div class="word-section">
+          <div class="word-section-label"><span data-en>10 contrast pairs</span><span data-zh>10組對比卡（短/長交替）</span></div>
+          <div class="chips">
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">cap</span>
+            <span class="chip" style="background:#EEF0FF;color:#4C5FD5">cake</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">bit</span>
+            <span class="chip" style="background:#EEF0FF;color:#4C5FD5">bike</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">hop</span>
+            <span class="chip" style="background:#EEF0FF;color:#4C5FD5">hope</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">cut</span>
+            <span class="chip" style="background:#EEF0FF;color:#4C5FD5">cute</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">pet</span>
+            <span class="chip" style="background:#EEF0FF;color:#4C5FD5">tree</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="tips-list">
+          <div class="tip-item"><span data-en>Minimal pairs such as cap/cake or bit/bike are particularly effective here, as they share the same consonants and isolate the vowel difference.</span><span data-zh>此處特別適合使用最小差異詞組，如 cap/cake 或 bit/bike，相同的子音結構能有效凸顯母音的差異。</span></div>
+          <div class="tip-item"><span data-en>This segment is intended as a transition, not an assessment. Keep the pace light and move through the cards without dwelling on errors.</span><span data-zh>此段為轉換活動，目的不在於評量。節奏保持輕鬆，遇到錯誤不必停留過久，繼續進行即可。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCK 4: LONG VOWELS -->
+  <div class="tblock phase-long" onclick="toggleCard(this)">
+    <div class="time-col">
+      <div class="time-bubble">0:30</div>
+      <div class="time-connector"></div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-left">
+          <div>
+            <span class="phase-badge">🟢 <span data-en>Long Vowels</span><span data-zh>長母音</span></span>
+            <span class="dur-badge">20 <span data-en>min</span><span data-zh>分鐘</span></span>
+          </div>
+          <h3><span data-en>Sound Hopscotch — Long Vowel Patterns</span><span data-zh>音韻跳格遊戲——長母音拼字規則</span></h3>
+          <div class="topic"><span data-en>Long A / E / I / O / U — 3 progressive rounds</span><span data-zh>長母音 A / E / I / O / U——3階段漸進練習</span></div>
+        </div>
+        <span class="card-emoji">🎯</span>
+      </div>
+      <p class="desc">
+        <span data-en>The same hopscotch format is used for long vowel spelling patterns. The 10 pattern squares are introduced gradually across three rounds. Round 1 covers Long A and E only. Round 2 adds Long I and O. Round 3 brings in Long U to complete the full set. For each word the teacher calls out, the child taps the correct pattern square and names it.</span>
+        <span data-zh>延續相同的跳格遊戲形式，這次聚焦於長母音的拼字規則。10張規則方格分三輪逐步加入：第一輪只用長母音A和E，第二輪加入I和O，第三輪再加入長母音U完成全組。老師唸出單字，孩子指認正確的規則方格並說出規則名稱。</span>
+      </p>
+      <div class="toggle-btn">
+        <span data-en>See words & tips</span><span data-zh>查看單字與教學提示</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-detail">
+        <div class="divider"></div>
+        <div class="word-section">
+          <div class="word-section-label"><span data-en>Round 1 — Long A + E</span><span data-zh>第1輪——長母音 A + E</span></div>
+          <div class="chips">
+            <span class="chip" style="background:#FFF0EA;color:#993C1D">name</span>
+            <span class="chip" style="background:#FFF0EA;color:#993C1D">wait</span>
+            <span class="chip" style="background:#FFF0EA;color:#993C1D">safe</span>
+            <span class="chip" style="background:#FFF0EA;color:#993C1D">mail</span>
+            <span class="chip" style="background:#E7F5FF;color:#1971C2">sleep</span>
+            <span class="chip" style="background:#E7F5FF;color:#1971C2">bean</span>
+            <span class="chip" style="background:#E7F5FF;color:#1971C2">feet</span>
+            <span class="chip" style="background:#E7F5FF;color:#1971C2">meat</span>
+          </div>
+        </div>
+        <div class="word-section">
+          <div class="word-section-label"><span data-en>Round 2 — add Long I + O</span><span data-zh>第2輪——加入長母音 I + O</span></div>
+          <div class="chips">
+            <span class="chip" style="background:#F3EEFF;color:#6741D9">like</span>
+            <span class="chip" style="background:#F3EEFF;color:#6741D9">five</span>
+            <span class="chip" style="background:#F3EEFF;color:#6741D9">high</span>
+            <span class="chip" style="background:#F3EEFF;color:#6741D9">right</span>
+            <span class="chip" style="background:#EBFBEE;color:#2F9E44">goat</span>
+            <span class="chip" style="background:#EBFBEE;color:#2F9E44">road</span>
+            <span class="chip" style="background:#EBFBEE;color:#2F9E44">slow</span>
+            <span class="chip" style="background:#EBFBEE;color:#2F9E44">grow</span>
+          </div>
+        </div>
+        <div class="word-section">
+          <div class="word-section-label"><span data-en>Round 3 — full board inc. Long U</span><span data-zh>第3輪——完整全圖含長母音 U</span></div>
+          <div class="chips">
+            <span class="chip" style="background:#FFF4E6;color:#E67700">tube</span>
+            <span class="chip" style="background:#FFF4E6;color:#E67700">mule</span>
+            <span class="chip" style="background:#FFF4E6;color:#E67700">food</span>
+            <span class="chip" style="background:#FFF4E6;color:#E67700">spoon</span>
+            <span class="chip" style="background:#FFF0EA;color:#993C1D">game</span>
+            <span class="chip" style="background:#E7F5FF;color:#1971C2">read</span>
+            <span class="chip" style="background:#F3EEFF;color:#6741D9">kite</span>
+            <span class="chip" style="background:#EBFBEE;color:#2F9E44">toad</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="tips-list">
+          <div class="tip-item"><span data-en>Introducing the patterns in stages reduces cognitive load. Presenting all ten squares at once is likely to be overwhelming for this age group.</span><span data-zh>分階段加入規則方格可降低認知負擔。對這個年齡層的孩子來說，一次呈現全部十張方格容易造成混亂。</span></div>
+          <div class="tip-item"><span data-en>If the child confuses igh and i_e, direct their attention to the end of the word as a visual cue rather than explaining the rule in full.</span><span data-zh>若孩子混淆 igh 和 i_e，可引導孩子注意單字的結尾作為視覺提示，不需完整說明規則。</span></div>
+          <div class="tip-item"><span data-en>In Round 3, allow the child to select words from the card deck and present them to the teacher. This reversal of roles reinforces learning through teaching.</span><span data-zh>第三輪可讓孩子從卡片中自行選字並出題給老師作答，角色互換有助於透過教學強化記憶。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCK 5: MIXED -->
+  <div class="tblock phase-mixed" onclick="toggleCard(this)">
+    <div class="time-col">
+      <div class="time-bubble">1:00</div>
+      <div class="time-connector"></div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-left">
+          <div>
+            <span class="phase-badge">🟠 <span data-en>Mixed Review</span><span data-zh>綜合複習</span></span>
+            <span class="dur-badge">20 <span data-en>min</span><span data-zh>分鐘</span></span>
+          </div>
+          <h3><span data-en>Steal the Card</span><span data-zh>搶答翻牌</span></h3>
+          <div class="topic"><span data-en>Short + Long vowels — fast pattern recognition</span><span data-zh>短母音＋長母音——快速辨識拼字規則</span></div>
+        </div>
+        <span class="card-emoji">🃏</span>
+      </div>
+      <p class="desc">
+        <span data-en>All word cards are shuffled into one deck — short and long vowels together. The teacher flips one card at a time. Whoever correctly names the spelling pattern first keeps the card. At the end of the round, both players count their cards. Since this is a 1-on-1 session, the teacher participates as well, occasionally giving a wrong answer to allow the child to correct and take the card.</span>
+        <span data-zh>將所有單字卡（短母音與長母音）混合洗牌。老師每次翻開一張，最先正確說出拼字規則的人贏得該張卡片。活動結束後各自數牌。由於是一對一課程，老師也一同參與，偶爾故意答錯，讓孩子有機會糾正並贏得卡片。</span>
+      </p>
+      <div class="toggle-btn">
+        <span data-en>See words & tips</span><span data-zh>查看單字與教學提示</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-detail">
+        <div class="divider"></div>
+        <div class="word-section">
+          <div class="word-section-label"><span data-en>Full mixed deck — shuffle all together</span><span data-zh>完整混合牌組——全部洗牌</span></div>
+          <div class="chips">
+            <span class="chip" style="background:#FFF0EA;color:#993C1D">cake</span>
+            <span class="chip" style="background:#FFF0EA;color:#993C1D">rain</span>
+            <span class="chip" style="background:#E7F5FF;color:#1971C2">tree</span>
+            <span class="chip" style="background:#E7F5FF;color:#1971C2">tea</span>
+            <span class="chip" style="background:#F3EEFF;color:#6741D9">bike</span>
+            <span class="chip" style="background:#F3EEFF;color:#6741D9">light</span>
+            <span class="chip" style="background:#EBFBEE;color:#2F9E44">boat</span>
+            <span class="chip" style="background:#EBFBEE;color:#2F9E44">snow</span>
+            <span class="chip" style="background:#FFF4E6;color:#E67700">cube</span>
+            <span class="chip" style="background:#FFF4E6;color:#E67700">moon</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">cat</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">bed</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">sit</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">dog</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">cup</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">hat</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">hen</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">big</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="tips-list">
+          <div class="tip-item"><span data-en>The teacher should participate as an active player, not just as a facilitator. Allowing the child to win a reasonable proportion of cards supports sustained engagement.</span><span data-zh>老師應以參與者身分加入遊戲，而非單純主持。適當讓孩子贏得較多卡片，有助於維持持續的參與動力。</span></div>
+          <div class="tip-item"><span data-en>If a card is answered incorrectly, do not remove it from play. Place it at the bottom of the deck so it appears again later in the round.</span><span data-zh>若答錯，不需將該卡片移出遊戲。將其放至牌堆底部，讓它在本輪稍後再次出現。</span></div>
+          <div class="tip-item"><span data-en>In a 1-on-1 setting, if the child is hesitant, the teacher may flip and read the card together with the child before asking for the pattern.</span><span data-zh>一對一情境中，若孩子感到猶豫，老師可先與孩子一同讀出卡片上的單字，再詢問拼字規則。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCK 6: WIND DOWN -->
+  <div class="tblock phase-winddown" onclick="toggleCard(this)">
+    <div class="time-col">
+      <div class="time-bubble">1:20</div>
+      <div class="time-connector"></div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-left">
+          <div>
+            <span class="phase-badge">🌙 <span data-en>Wind-down</span><span data-zh>課堂總結</span></span>
+            <span class="dur-badge">10 <span data-en>min</span><span data-zh>分鐘</span></span>
+          </div>
+          <h3><span data-en>Star Count + Finale Freeze Dance</span><span data-zh>集點總結＋壓軸定格舞蹈</span></h3>
+          <div class="topic"><span data-en>Celebration + free recall</span><span data-zh>慶祝成果＋自由回想</span></div>
+        </div>
+        <span class="card-emoji">⭐</span>
+      </div>
+      <p class="desc">
+        <span data-en>The session closes with a card count. The child totals the cards collected and receives a star sticker for every 5 cards earned. This is followed by a short final round of Freeze Dance using 4–5 selected cards. In this closing round there are no wrong answers — the focus is on ending the session on a positive note.</span>
+        <span data-zh>課程以計算卡片數量作結。孩子統計所累積的卡片，每5張兌換一顆星星貼紙。接著進行簡短的壓軸定格舞蹈，使用4至5張選定的卡片。這一輪不設對錯——目的是讓孩子在輕鬆愉快的氛圍中結束課程。</span>
+      </p>
+      <div class="toggle-btn">
+        <span data-en>See words & tips</span><span data-zh>查看單字與教學提示</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-detail">
+        <div class="divider"></div>
+        <div class="word-section">
+          <div class="word-section-label"><span data-en>5 finale cards — pick child's favourites</span><span data-zh>5張壓軸卡片——選孩子最喜歡的</span></div>
+          <div class="chips">
+            <span class="chip" style="background:#FFF4E6;color:#E67700">moon</span>
+            <span class="chip" style="background:#FFF0EA;color:#993C1D">cake</span>
+            <span class="chip" style="background:#F3EEFF;color:#6741D9">bike</span>
+            <span class="chip" style="background:#EBFBEE;color:#2F9E44">snow</span>
+            <span class="chip" style="background:#FFF0F6;color:#C2255C">cat</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="tips-list">
+          <div class="tip-item"><span data-en>Where possible, let the child choose the cards for the final Freeze Dance round. Having a say in the activity supports a sense of agency and involvement.</span><span data-zh>在條件允許的情況下，讓孩子自行選出壓軸定格舞蹈所使用的卡片，給予孩子主導感與參與感。</span></div>
+          <div class="tip-item"><span data-en>The closing round is not an assessment. Responses do not need to be corrected — the objective is to end the session in a relaxed and positive manner.</span><span data-zh>結尾活動並非評量環節，無需糾正孩子的回應，目的是讓課程在輕鬆正向的氛圍中劃下句點。</span></div>
+          <div class="tip-item"><span data-en>If a parent is present at the end of the session, a brief summary of the patterns covered is helpful: short vowels a/e/i/o/u and long vowel spelling patterns a_e, ai, ee, ea, i_e, igh, oa, ow, u_e, oo.</span><span data-zh>若家長在課程結束時在場，可簡短說明本堂課複習的內容：短母音 a/e/i/o/u，以及長母音拼字規則 a_e、ai、ee、ea、i_e、igh、oa、ow、u_e、oo。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- VOWEL LEGEND -->
+<div class="section-label">
+  <h2>
+    <span data-en>🔤 Vowel Patterns Covered</span>
+    <span data-zh>🔤 本課涵蓋的母音規則</span>
+  </h2>
+  <p>
+    <span data-en>All patterns reviewed in this session</span>
+    <span data-zh>本次課程複習的所有拼字規則</span>
+  </p>
+</div>
+
+<div class="vowel-legend">
+  <div class="legend-card" style="background:#FFF0EA;border-color:#FBBCA0">
+    <div class="legend-dot" style="background:linear-gradient(135deg,#FF6B6B,#FF8E53)">A</div>
+    <div>
+      <div class="legend-title"><span data-en>Long A</span><span data-zh>長母音 A</span></div>
+      <div class="legend-pats">a_e · ai</div>
+    </div>
+  </div>
+  <div class="legend-card" style="background:#E7F5FF;border-color:#A5D8FF">
+    <div class="legend-dot" style="background:linear-gradient(135deg,#4DABF7,#228BE6)">E</div>
+    <div>
+      <div class="legend-title"><span data-en>Long E</span><span data-zh>長母音 E</span></div>
+      <div class="legend-pats">ee · ea</div>
+    </div>
+  </div>
+  <div class="legend-card" style="background:#F3EEFF;border-color:#C5B4FC">
+    <div class="legend-dot" style="background:linear-gradient(135deg,#9775FA,#7048E8)">I</div>
+    <div>
+      <div class="legend-title"><span data-en>Long I</span><span data-zh>長母音 I</span></div>
+      <div class="legend-pats">i_e · igh</div>
+    </div>
+  </div>
+  <div class="legend-card" style="background:#EBFBEE;border-color:#8CE99A">
+    <div class="legend-dot" style="background:linear-gradient(135deg,#51CF66,#2F9E44)">O</div>
+    <div>
+      <div class="legend-title"><span data-en>Long O</span><span data-zh>長母音 O</span></div>
+      <div class="legend-pats">oa · ow</div>
+    </div>
+  </div>
+  <div class="legend-card" style="background:#FFF4E6;border-color:#FFD8A8">
+    <div class="legend-dot" style="background:linear-gradient(135deg,#FFA94D,#F76707)">U</div>
+    <div>
+      <div class="legend-title"><span data-en>Long U</span><span data-zh>長母音 U</span></div>
+      <div class="legend-pats">u_e · oo</div>
+    </div>
+  </div>
+  <div class="legend-card" style="background:#FFF0F6;border-color:#FFBDD4">
+    <div class="legend-dot" style="background:linear-gradient(135deg,#F06595,#C2255C)">S</div>
+    <div>
+      <div class="legend-title"><span data-en>Short Vowels</span><span data-zh>短母音</span></div>
+      <div class="legend-pats">a · e · i · o · u</div>
+    </div>
+  </div>
+</div>
+
+<!-- MATERIALS -->
+<div class="section-label">
+  <h2>
+    <span data-en>🎒 Materials Needed</span>
+    <span data-zh>🎒 所需教材</span>
+  </h2>
+  <p>
+    <span data-en>Everything prepared before class</span>
+    <span data-zh>課前準備好以下所有物品</span>
+  </p>
+</div>
+
+<div class="materials">
+  <div class="mat-card">
+    <span class="mat-icon">🃏</span>
+    <div>
+      <div class="mat-title"><span data-en>Word Cards</span><span data-zh>單字卡</span></div>
+      <div class="mat-desc"><span data-en>Printed, laminated & cut — one word per card, color-coded by vowel group</span><span data-zh>印好、護貝、剪下——每張一個單字，依母音分組配色</span></div>
+    </div>
+  </div>
+  <div class="mat-card">
+    <span class="mat-icon">🟦</span>
+    <div>
+      <div class="mat-title"><span data-en>Hopscotch Mat</span><span data-zh>跳格子方格墊</span></div>
+      <div class="mat-desc"><span data-en>Printed pattern squares laid flat on table — tap version, no floor space needed</span><span data-zh>印好的規則方格平鋪於桌上——點擊版，不需要地板空間</span></div>
+    </div>
+  </div>
+  <div class="mat-card">
+    <span class="mat-icon">📱</span>
+    <div>
+      <div class="mat-title"><span data-en>Music Device</span><span data-zh>播放音樂的裝置</span></div>
+      <div class="mat-desc"><span data-en>Phone or tablet for Freeze Dance — search "kids freeze dance music" on YouTube</span><span data-zh>手機或平板用於定格舞蹈——在YouTube搜尋「kids freeze dance music」</span></div>
+    </div>
+  </div>
+  <div class="mat-card">
+    <span class="mat-icon">⭐</span>
+    <div>
+      <div class="mat-title"><span data-en>Star Stickers</span><span data-zh>星星貼紙</span></div>
+      <div class="mat-desc"><span data-en>Reward stickers for wind-down — one per 5 cards collected during the session</span><span data-zh>課堂總結的獎勵貼紙——每累積5張牌換一顆星</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><strong><span data-en>1-on-1 Phonics Tutoring · Age 4–6 · 90 minutes</span><span data-zh>一對一個別指導課 · 自然拼讀 · 年齡 4–6 歲 · 90 分鐘</span></strong></p>
+  <p style="margin-top:6px"><span data-en>Short & Long Vowels Review · Freeze Dance · Sound Hopscotch · Steal the Card</span><span data-zh>短母音與長母音複習 · 定格舞蹈 · 音韻跳格遊戲 · 搶答翻牌</span></p>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.body.className = document.body.className.replace(/lang-\w+/, '') + ' lang-' + lang;
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    // reset all open cards' toggle text
+    document.querySelectorAll('.card-detail.open').forEach(d => {
+      const btn = d.closest('.card').querySelector('.toggle-btn');
+      const enSpan = btn.querySelector('[data-en]');
+      const zhSpan = btn.querySelector('[data-zh]');
+      if (enSpan) enSpan.textContent = 'Hide details';
+      if (zhSpan) zhSpan.textContent = '收起詳細說明';
+    });
+  }
+
+  function toggleCard(block) {
+    const detail = block.querySelector('.card-detail');
+    const arrow = block.querySelector('.toggle-arrow');
+    const btn = block.querySelector('.toggle-btn');
+    const enSpan = btn.querySelector('[data-en]');
+    const zhSpan = btn.querySelector('[data-zh]');
+    const isOpen = detail.classList.contains('open');
+    detail.classList.toggle('open');
+    arrow.classList.toggle('open');
+    if (enSpan) enSpan.textContent = isOpen ? 'See words & tips' : 'Hide details';
+    if (zhSpan) zhSpan.textContent = isOpen ? '查看單字與教學提示' : '收起詳細說明';
+  }
+
+  // Staggered scroll animation
+  const blocks = document.querySelectorAll('.tblock');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  blocks.forEach((block, i) => {
+    block.style.transitionDelay = `${i * 0.08}s`;
+    observer.observe(block);
+  });
+</script>
+</body>
+</html>
